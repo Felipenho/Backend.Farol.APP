@@ -1,0 +1,9 @@
+# Só para o SQL descartável iniciado pelo Compose de Farol.Database.
+services:
+  webui-backend:
+    networks: [labdb]
+
+networks:
+  labdb:
+    external: true
+    name: "${FAROL_LAB_NETWORK:-farol-database-lab_default}"

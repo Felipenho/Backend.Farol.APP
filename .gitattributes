@@ -1,0 +1,8 @@
+# Textos usam LF no repositorio e no checkout, inclusive no Windows.
+# A regra local evita diferencas de fim de linha entre o editor, WSL e containers.
+* text=auto eol=lf
+
+# Arquivos binarios preservam seus bytes, sem conversao de fim de linha.
+*.pdf   -text
+*.ico   -text
+*.woff2 -text

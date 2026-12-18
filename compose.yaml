@@ -1,0 +1,30 @@
+# Execução local. O Container App usa a imagem runtime e configura as variáveis diretamente.
+name: farol-backend
+services:
+  webui-backend:
+    build:
+      context: .
+      target: runtime
+      args:
+        FAROL_REVISION: "${FAROL_REVISION:-local-unversioned}"
+    image: farol-backend:local
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    env_file:
+      - .env
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    networks: [default, api]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 45s
+      retries: 4
+
+networks:
+  api:
+    external: true
+    name: "${FAROL_API_NETWORK:-farol-api}"
